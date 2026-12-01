@@ -1,0 +1,9 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "research": "./research_agent/entry.py:make_graph",
+    "knowledge": "./knowledge_agent/graph.py:make_graph",
+    "research_assistant": "./research_assistant/graph.py:make_graph"
+  },
+  "env": ".env"
+}

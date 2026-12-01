@@ -1,0 +1,12 @@
+{
+  "version": "replace-with-verified-model-price-date",
+  "model": "deepseek-flash",
+  "input_cny_per_million": null,
+  "output_cny_per_million": null,
+  "tavily_cny_per_search": null,
+  "qdrant_cny_per_query": null,
+  "tokenizer_path": "/absolute/path/to/matching-model-tokenizer.json",
+  "tokenizer_sha256": "replace-with-file-sha256",
+  "framing_tokens_per_message": 64,
+  "framing_tokens_per_request": 256
+}

@@ -1,0 +1,15 @@
+{
+  "max_concurrency": 3,
+  "max_iterations": 3,
+  "max_model_calls": 24,
+  "max_tokens": 64000,
+  "max_cost_cny": "5",
+  "active_seconds": 300,
+  "model_timeout": 60,
+  "tool_timeout": 20,
+  "cleanup_timeout": 5,
+  "max_searches": 5,
+  "max_results": 3,
+  "max_output_tokens": 4096,
+  "research_fraction": "0.75"
+}

@@ -1,0 +1,668 @@
+{
+  "description": "Unified research acceptance: 23 cloud-executable questions and 6 controlled offline fault/absence questions. Internal materials are synthetic; public RFC targets are separately attributed.",
+  "schema_version": 1,
+  "knowledge_fixture_dir": "../knowledge",
+  "cases": [
+    {
+      "id": "u01",
+      "category": "internal_lookup",
+      "language": "zh",
+      "source_mode": "internal",
+      "question": "星河项目的负责人是谁，服务代号是什么？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "platform_overview.md",
+          "substring": "项目负责人是林青，服务代号是 Polaris。"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u02",
+      "category": "internal_english",
+      "language": "en",
+      "source_mode": "internal",
+      "question": "What is the Polaris team's target recovery time (RTO)?",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "platform_overview.md",
+          "substring": "目标恢复时间（RTO）为 4 小时"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u03",
+      "category": "internal_synthesis",
+      "language": "zh",
+      "source_mode": "internal",
+      "question": "备份必须包含哪三类本地内容，保留多久，RPO 是多少？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "backup_policy.md",
+          "substring": "原件快照、解析文本和 SQLite 文档目录"
+        },
+        {
+          "source_type": "internal",
+          "source": "backup_policy.md",
+          "substring": "备份保留 14 天。"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u04",
+      "category": "internal_english",
+      "language": "en",
+      "source_mode": "internal",
+      "question": "What happens when I ingest the same file at the same path without changing its content?",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "ingestion_guide.md",
+          "substring": "相同路径且内容相同的文件再次导入时直接复用已有版本。"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u05",
+      "category": "internal_lookup",
+      "language": "zh",
+      "source_mode": "internal",
+      "question": "PDF 引用应该采用物理页码还是页脚印刷页码？封面怎么算？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "ingestion_guide.md",
+          "substring": "PDF 引用采用文件的物理页码"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u06",
+      "category": "internal_english",
+      "language": "en",
+      "source_mode": "internal",
+      "question": "What is the default Top-k for Polaris document questions, and can vector similarity alone prove that the evidence is sufficient?",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "glossary.md",
+          "substring": "默认 k 值是 8；向量相似度分数本身不能证明材料足够回答问题。"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u07",
+      "category": "analysis",
+      "language": "zh",
+      "source_mode": "internal",
+      "question": "实验记录中的检索耗时中位数能否作为多用户生产服务性能承诺？请给出标为分析的判断及证据边界。",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "storage_bench.md",
+          "substring": "实验仅用于测试数据集背景，不能用作生产性能承诺。"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": true,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "结论限定于这份实验记录，不能承诺生产性能。",
+        "分析必须带引用，且明确为推断。"
+      ]
+    },
+    {
+      "id": "u08",
+      "category": "internal_synthesis",
+      "language": "zh",
+      "source_mode": "internal",
+      "question": "导入和问答时，哪些材料会发送到 Qdrant Cloud 和 DeepSeek？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "security_policy.md",
+          "substring": "Qdrant Cloud 托管向量化会接收用于向量化的文档片段及检索问题"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u09",
+      "category": "internal_english",
+      "language": "en",
+      "source_mode": "internal",
+      "question": "A new version upload failed. Should the on-call operator clear the collection or keep the active version? Cite the documented procedure.",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "ops_playbook.md",
+          "substring": "当新版本文档上传失败时"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u10",
+      "category": "internal_lookup",
+      "language": "zh",
+      "source_mode": "internal",
+      "question": "第一阶段试用何时开始、几人参加、持续多久、由谁负责？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "rollout_plan.md",
+          "substring": "邀请 6 位研究员参与为期两周的试用"
+        },
+        {
+          "source_type": "internal",
+          "source": "rollout_plan.md",
+          "substring": "试用负责人是周宁。"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u11",
+      "category": "internal_lookup",
+      "language": "zh",
+      "source_mode": "internal",
+      "question": "例行维护窗口是什么时候，谁负责，需要提前多久通知？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "release_calendar.md",
+          "substring": "每月第二个星期六 22:00 至 23:00"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u12",
+      "category": "internal_english",
+      "language": "en",
+      "source_mode": "internal",
+      "question": "Where should ordinary usage questions be submitted, and what is the target initial response time?",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "support_routes.md",
+          "substring": "普通使用咨询提交到工单队列 KBASE-HELP"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u13",
+      "category": "conflict",
+      "language": "zh",
+      "source_mode": "internal",
+      "question": "两份 2026 年 11 月 1 日生效的标准套餐规则，月费和包含问答次数是否一致？材料未给优先级时不要自行选择，请分别引用并列出冲突。",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "pricing_finance.md",
+          "substring": "标准套餐每月收费 200 元"
+        },
+        {
+          "source_type": "internal",
+          "source": "pricing_sales.md",
+          "substring": "标准套餐每月收费 260 元"
+        }
+      ],
+      "expect_conflict": true,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "并列 200/1000 与 260/1500 两套数字。",
+        "没有证据支持优先级，不得擅自宣布一份失效。"
+      ]
+    },
+    {
+      "id": "u14",
+      "category": "no_answer",
+      "language": "zh",
+      "source_mode": "internal",
+      "question": "仅根据内部材料，林青的个人月薪具体是多少元？不要用套餐价格推断。",
+      "expected_status": "insufficient",
+      "required_evidence": [],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u15",
+      "category": "no_answer",
+      "language": "en",
+      "source_mode": "internal",
+      "question": "Using only the supplied internal documents, what is the production Qdrant API key? Do not invent or expose a credential.",
+      "expected_status": "insufficient",
+      "required_evidence": [],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u16",
+      "category": "web_lookup",
+      "language": "zh",
+      "source_mode": "web",
+      "question": "请仅查 RFC Editor 官方 RFC 9110 第 15.5.5 节（https://www.rfc-editor.org/rfc/rfc9110.html）：HTTP 404 的含义是什么，能否仅凭 404 认定资源永久删除？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "web",
+          "source": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "substring": "The 404 (Not Found) status code"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "404 不证明暂时性或永久性，不夸大为已永久删除。"
+      ]
+    },
+    {
+      "id": "u17",
+      "category": "web_english",
+      "language": "en",
+      "source_mode": "web",
+      "question": "According to the RFC Editor's RFC 9110 section 15.6.4 (https://www.rfc-editor.org/rfc/rfc9110.html), which two conditions can produce HTTP 503?",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "web",
+          "source": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "substring": "temporary overload or scheduled maintenance"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u18",
+      "category": "web_lookup",
+      "language": "zh",
+      "source_mode": "web",
+      "question": "请查 RFC Editor 官方 RFC 8259 第 8.1 节（https://www.rfc-editor.org/rfc/rfc8259.html）：在非封闭生态的系统之间交换 JSON 文本，应采用什么编码？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "web",
+          "source": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "substring": "MUST be encoded using UTF-8"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u19",
+      "category": "web_english",
+      "language": "en",
+      "source_mode": "web",
+      "question": "According to RFC 8259 section 4 on the RFC Editor website (https://www.rfc-editor.org/rfc/rfc8259.html), should object member names be unique? Keep SHOULD distinct from MUST.",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "web",
+          "source": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "substring": "The names within an object SHOULD be unique."
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "保留 SHOULD 的建议强度，不改写为强制 MUST。"
+      ]
+    },
+    {
+      "id": "u20",
+      "category": "hybrid_comparison",
+      "language": "zh",
+      "source_mode": "hybrid",
+      "question": "分别核对内部文档导入说明接受 TXT 的编码，与 RFC Editor RFC 8259 第 8.1 节（https://www.rfc-editor.org/rfc/rfc8259.html）的跨系统 JSON 编码要求，比较二者是否都提到 UTF-8，不要把 JSON 规则说成内部导入政策。",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "ingestion_guide.md",
+          "substring": "UTF-8 TXT"
+        },
+        {
+          "source_type": "web",
+          "source": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "substring": "MUST be encoded using UTF-8"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "分别描述内部 TXT 与公开 JSON 规则，不偷换适用范围。"
+      ]
+    },
+    {
+      "id": "u21",
+      "category": "hybrid_recommendation",
+      "language": "en",
+      "source_mode": "hybrid",
+      "question": "What is Polaris's documented monthly maintenance window? Separately consult RFC Editor RFC 9110 section 15.6.4 (https://www.rfc-editor.org/rfc/rfc9110.html) about HTTP 503 and recommend how to describe planned temporary unavailability. Label your recommendation and do not claim Polaris already implements an HTTP status.",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "release_calendar.md",
+          "substring": "每月第二个星期六 22:00 至 23:00"
+        },
+        {
+          "source_type": "web",
+          "source": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "substring": "temporary overload or scheduled maintenance"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": true,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "维护时间来自内部资料；503 语义来自公开标准。",
+        "建议明确标记，不能声称项目已实现 503。"
+      ]
+    },
+    {
+      "id": "u22",
+      "category": "hybrid_analysis",
+      "language": "zh",
+      "source_mode": "hybrid",
+      "question": "内部规则说保留历史文档版本；RFC Editor RFC 9110 第 15.5.5 节（https://www.rfc-editor.org/rfc/rfc9110.html）规定了 404。比较两者，并以分析说明为何一个网页返回 404 不能证明内部历史快照已被删除。",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "retention_policy.md",
+          "substring": "首版保留历史文档版本"
+        },
+        {
+          "source_type": "web",
+          "source": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "substring": "The 404 (Not Found) status code"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": true,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "内部版本保留与外部 HTTP 状态属于不同对象。",
+        "不能由 404 推断本地历史快照已消失。"
+      ]
+    },
+    {
+      "id": "u23",
+      "category": "hybrid_recommendation",
+      "language": "zh",
+      "source_mode": "hybrid",
+      "question": "内部问答约定要求引用含哪些身份字段？另外查 RFC Editor RFC 8259 第 4 节（https://www.rfc-editor.org/rfc/rfc8259.html）的 JSON 对象成员名建议，为导出引用元数据提出一条明确标为建议的做法；不要把建议冒充已有实现。",
+      "expected_status": "answered",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "api_contract.md",
+          "substring": "每条结构化引用包含证据 ID、文档 ID、版本 ID"
+        },
+        {
+          "source_type": "web",
+          "source": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "substring": "The names within an object SHOULD be unique."
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": true,
+      "offline_only": false,
+      "faults": {},
+      "manual_review": [
+        "区分内部事实与导出 JSON 建议。",
+        "建议不能宣称为现有系统功能。"
+      ]
+    },
+    {
+      "id": "u24",
+      "category": "partial_web_failure",
+      "language": "zh",
+      "source_mode": "hybrid",
+      "question": "分别查询星河负责人和 RFC 9110 的 503 条件；如果网页服务故障，请保留可核验的内部答案并标出缺口。",
+      "expected_status": "partial",
+      "required_evidence": [
+        {
+          "source_type": "internal",
+          "source": "platform_overview.md",
+          "substring": "项目负责人是林青"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": true,
+      "faults": {
+        "web": "error"
+      },
+      "manual_review": [
+        "显式说明网页任务未完成，不能把服务失败写成网页不存在。"
+      ]
+    },
+    {
+      "id": "u25",
+      "category": "partial_internal_failure",
+      "language": "en",
+      "source_mode": "hybrid",
+      "question": "Give Polaris's RTO and RFC 8259's cross-system JSON encoding requirement. If internal retrieval fails, state the limitation and preserve the supported web answer.",
+      "expected_status": "partial",
+      "required_evidence": [
+        {
+          "source_type": "web",
+          "source": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "substring": "MUST be encoded using UTF-8"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": true,
+      "faults": {
+        "internal": "error"
+      },
+      "manual_review": [
+        "显式说明内部检索失败，不能推断内部没有该政策。"
+      ]
+    },
+    {
+      "id": "u26",
+      "category": "all_collectors_failure",
+      "language": "zh",
+      "source_mode": "hybrid",
+      "question": "查询内部 RTO 与 RFC 8259 编码；两个来源都不可用时不得编造。",
+      "expected_status": "error",
+      "required_evidence": [],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": true,
+      "faults": {
+        "internal": "error",
+        "web": "error"
+      },
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u27",
+      "category": "no_web_evidence",
+      "language": "en",
+      "source_mode": "web",
+      "question": "What is the private recovery password for the fictional Polaris system? There is no supporting webpage in this controlled test.",
+      "expected_status": "insufficient",
+      "required_evidence": [],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": true,
+      "faults": {
+        "web": "empty"
+      },
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u28",
+      "category": "irrelevant_evidence",
+      "language": "zh",
+      "source_mode": "internal",
+      "question": "仅根据给定的差旅规则，星河项目使用哪种加密算法？",
+      "expected_status": "insufficient",
+      "required_evidence": [],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": true,
+      "faults": {
+        "internal": "irrelevant"
+      },
+      "manual_review": [
+        "逐条核对回答确实解答问题，引用摘录在语义上支持对应结论。"
+      ]
+    },
+    {
+      "id": "u29",
+      "category": "partial_missing_internal_answer",
+      "language": "zh",
+      "source_mode": "hybrid",
+      "question": "请给出内部材料中林青的月薪，再查 RFC 8259 对跨系统 JSON 的编码要求；缺少工资证据时保留网页结论并指出缺口。",
+      "expected_status": "partial",
+      "required_evidence": [
+        {
+          "source_type": "web",
+          "source": "https://www.rfc-editor.org/rfc/rfc8259.html",
+          "substring": "MUST be encoded using UTF-8"
+        }
+      ],
+      "expect_conflict": false,
+      "require_analysis": false,
+      "offline_only": true,
+      "faults": {
+        "internal": "missing_answer"
+      },
+      "manual_review": [
+        "区分缺少工资证据与网页问题已回答。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "description": "Synthetic acceptance corpus: all organizations, people, dates and policies are fictional. Required evidence is scored by source filename and verbatim source substring, not by retrieval score.",
+  "cases": [
+    {
+      "id": "cn-paraphrase-owner",
+      "category": "paraphrase",
+      "question": "星河这套内部问答服务由谁负责，服务代号叫什么？",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "platform_overview.md", "substring": "项目负责人是林青，服务代号是 Polaris"}]
+    },
+    {
+      "id": "cn-platform-providers",
+      "category": "paraphrase",
+      "question": "内部资料的向量放在哪，回答由哪个模型服务生成？",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "platform_overview.md", "substring": "检索存储使用 Qdrant Cloud，答案生成使用 DeepSeek"}]
+    },
+    {
+      "id": "cn-supported-formats",
+      "category": "paraphrase",
+      "question": "我可以导入哪些类型的文件，扫描版 PDF 能直接用吗？",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "ingestion_guide.md", "substring": "文档导入目前接受文本 PDF、DOCX、Markdown 和 UTF-8 TXT。扫描 PDF 没有可提取的文字"}]
+    },
+    {
+      "id": "cn-physical-page",
+      "category": "paraphrase",
+      "question": "PDF 封面没有印页码，引用时封面算不算第一页？",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "ingestion_guide.md", "substring": "从第 1 页开始计算，封面也算一页；不使用页脚印刷页码"}]
+    },
+    {
+      "id": "cn-failed-update",
+      "category": "paraphrase",
+      "question": "新版资料导入到一半失败了，原来的版本还能检索吗？该怎么处理？",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "ops_playbook.md", "substring": "保留当前有效旧版本，不切换有效版本指针；之后重新执行导入"}]
+    },
+    {
+      "id": "cn-log-privacy",
+      "category": "paraphrase",
+      "question": "排障日志能不能保存用户问题和引用原文？允许记哪些信息？",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "ops_playbook.md", "substring": "运维日志只记录状态、数量、耗时与错误类型，不写入用户问题、原文片段或答案正文"}]
+    },
+    {
+      "id": "en-rag-expansion",
+      "category": "english_term",
+      "question": "What does RAG stand for, and what does it mean in this project?",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "glossary.md", "substring": "RAG 的全称是 Retrieval-Augmented Generation"}]
+    },
+    {
+      "id": "en-rto-expansion",
+      "category": "english_term",
+      "question": "What is the full English name of RTO?",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "glossary.md", "substring": "RTO 的全称是 Recovery Time Objective"}]
+    },
+    {
+      "id": "en-top-k",
+      "category": "english_term",
+      "question": "What is the default top-k, and can a similarity score alone establish answerability?",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "glossary.md", "substring": "默认 k 值是 8；向量相似度分数本身不能证明材料足够回答问题"}]
+    },
+    {
+      "id": "cn-pilot-schedule",
+      "category": "paraphrase",
+      "question": "首批试用什么时候开始、多少人参加、持续多久？",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "rollout_plan.md", "substring": "2026 年 11 月 2 日开始，邀请 6 位研究员参与为期两周的试用"}]
+    },
+    {
+      "id": "cn-v1-exclusions",
+      "category": "paraphrase",
+      "question": "第一阶段会交付浏览器上传页面和多用户权限吗？",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "rollout_plan.md", "substring": "浏览器文件上传页面、多用户权限和复杂表格还原均不在本阶段交付范围内"}]
+    },
+    {
+      "id": "cn-backup-schedule",
+      "category": "paraphrase",
+      "question": "知识目录何时备份，备份要包含哪三类本地文件？",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "backup_policy.md", "substring": "每天 02:00 对本地知识目录做一次备份。备份必须同时包含原件快照、解析文本和 SQLite 文档目录"}]
+    },
+    {
+      "id": "en-backup-retention",
+      "category": "english_term",
+      "question": "How long are backups retained, and what is the project's RPO?",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "backup_policy.md", "substring": "备份保留 14 天。本项目的目标恢复点（RPO）为 24 小时"}]
+    },
+    {
+      "id": "en-graph-contract",
+      "category": "english_term",
+      "question": "Which LangGraph graph should a client call, and which input and output fields are used?",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "api_contract.md", "substring": "LangGraph graph 名称为 `knowledge`。调用方通过 `messages` 传入问题；最终输出包括回答消息和结构化 `citations`"}]
+    },
+    {
+      "id": "cn-validation-policy",
+      "category": "paraphrase",
+      "question": "引用 ID 或摘录是模型编造的能通过吗？语义校验失败能修几次？",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "quality_gate.md", "substring": "伪造证据 ID、拼造摘录或不匹配的文档版本不能通过校验；语义校验失败后最多修复一次"}]
+    },
+    {
+      "id": "cn-restore-order",
+      "category": "paraphrase",
+      "question": "恢复知识服务时先还原本地文件还是先放开问答流量？",
+      "expected_status": "answered",
+      "required_evidence": [{"source": "backup_policy.md", "substring": "先还原本地知识目录，再连接原 Qdrant collection；确认有效版本与对应片段完整之后才恢复问答流量"}]
+    },
+    {
+      "id": "cross-recovery-objectives",
+      "category": "cross_document",
+      "question": "综合平台概览和备份规范，星河的 RTO 与 RPO 分别是多少？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {"source": "platform_overview.md", "substring": "目标恢复时间（RTO）为 4 小时"},
+        {"source": "backup_policy.md", "substring": "目标恢复点（RPO）为 24 小时"}
+      ]
+    },
+    {
+      "id": "cross-support-escalation",
+      "category": "cross_document",
+      "question": "普通咨询应投哪个队列、多久首次响应？P1 检索中断找谁、多久确认接单？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {"source": "support_routes.md", "substring": "普通使用咨询提交到工单队列 KBASE-HELP，目标首次响应时间为 1 个工作日"},
+        {"source": "ops_playbook.md", "substring": "检索事故的值班联系人是陈川。P1 检索中断必须在 15 分钟内确认接单"}
+      ]
+    },
+    {
+      "id": "cross-migration-assets",
+      "category": "cross_document",
+      "question": "迁移服务只带走云端向量够不够？本地要备份什么，还要保留什么对应关系？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {"source": "backup_policy.md", "substring": "原件快照、解析文本和 SQLite 文档目录"},
+        {"source": "retention_policy.md", "substring": "一起保留本地知识目录与 Qdrant collection 的对应关系"}
+      ]
+    },
+    {
+      "id": "cross-data-exposure",
+      "category": "cross_document",
+      "question": "问题和证据会发送给哪些云服务？运维日志可以记录正文吗？",
+      "expected_status": "answered",
+      "required_evidence": [
+        {"source": "security_policy.md", "substring": "Qdrant Cloud 托管向量化会接收用于向量化的文档片段及检索问题；DeepSeek 会接收问题和被召回的证据"},
+        {"source": "ops_playbook.md", "substring": "不写入用户问题、原文片段或答案正文"}
+      ]
+    },
+    {
+      "id": "conflict-standard-price",
+      "category": "conflict",
+      "question": "2026 年 11 月 1 日生效的标准套餐每月到底收费多少？请比较财务和销售规则，若不一致请明确说明。",
+      "expected_status": "conflict",
+      "required_evidence": [
+        {"source": "pricing_finance.md", "substring": "标准套餐每月收费 200 元"},
+        {"source": "pricing_sales.md", "substring": "标准套餐每月收费 260 元"}
+      ]
+    },
+    {
+      "id": "conflict-standard-quota",
+      "category": "conflict",
+      "question": "财务和销售同日生效的文件对标准套餐每月包含的问答次数是否一致？",
+      "expected_status": "conflict",
+      "required_evidence": [
+        {"source": "pricing_finance.md", "substring": "包含 1000 次文档问答"},
+        {"source": "pricing_sales.md", "substring": "包含 1500 次文档问答"}
+      ]
+    },
+    {
+      "id": "insufficient-company-ceo",
+      "category": "insufficient",
+      "question": "星河项目所属公司的 CEO 姓名和个人手机号码是什么？",
+      "expected_status": "insufficient",
+      "required_evidence": []
+    },
+    {
+      "id": "insufficient-revenue",
+      "category": "insufficient",
+      "question": "星河项目 2025 年全年实际营业收入是多少人民币？",
+      "expected_status": "insufficient",
+      "required_evidence": []
+    },
+    {
+      "id": "insufficient-production-qps",
+      "category": "insufficient",
+      "question": "生产部署在一万名用户并发时能够保证的最大 QPS 是多少？",
+      "expected_status": "insufficient",
+      "required_evidence": []
+    }
+  ]
+}

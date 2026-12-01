@@ -1,0 +1,22 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+execution-limits.json
+price-card.json
+
+# Local data: vector store snapshots, ledgers, checkpoints, acceptance artifacts
+.knowledge/
+.langgraph_api/
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Personal notes
+讲解-*.md

@@ -1,0 +1,29 @@
+{
+  "description": "Synthetic collector records for offline tests, with short verified RFC excerpts. These are fixture text, not downloaded HTTP responses or complete source snapshots. Real cloud acceptance must fetch original webpages independently.",
+  "sources": [
+    {
+      "id": "rfc9110_404",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "source_name": "RFC 9110 — offline fixture summary, section 15.5.5",
+      "text": "The 404 (Not Found) status code: the resource has no representation available to this request, or its existence is being withheld. This status alone does not establish whether the condition will last permanently. This is a synthetic fixture summary, not a full quotation."
+    },
+    {
+      "id": "rfc9110_503",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "source_name": "RFC 9110 — offline fixture summary, section 15.6.4",
+      "text": "HTTP 503 can result from temporary overload or scheduled maintenance. The service is expected to become available again. This is a synthetic fixture summary, not a full quotation."
+    },
+    {
+      "id": "rfc8259_encoding",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+      "source_name": "RFC 8259 — offline fixture summary, section 8.1",
+      "text": "For JSON text exchanged outside a closed ecosystem, the requirement is: MUST be encoded using UTF-8. This is a synthetic fixture summary containing one short quotation, not a complete original webpage."
+    },
+    {
+      "id": "rfc8259_unique",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+      "source_name": "RFC 8259 — offline fixture summary, section 4",
+      "text": "The names within an object SHOULD be unique. This recommendation improves cross-implementation agreement; it must not be restated as a MUST requirement. This is a synthetic fixture summary containing one short quotation, not a complete original webpage."
+    }
+  ]
+}
